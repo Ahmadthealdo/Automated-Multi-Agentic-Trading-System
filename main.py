@@ -5,7 +5,8 @@ import re
 from datetime import datetime, timezone
 from dotenv import load_dotenv, find_dotenv
 from agents import Agent, Runner, OpenAIChatCompletionsModel, AsyncOpenAI
-from tools import fetch_market_data
+from tools import fetch_market_data, latest_candle
+from risk import enforce, VALIDATOR_VERSION
 from schemas import FinalTradingDecision, UserSignup, UserLogin
 
 # Observability and Telemetry Integration
@@ -88,6 +89,20 @@ class TradingHistory(Base):
     stop_loss = Column(String)
     justification = Column(Text)
     status = Column(String, default="RUNNING")
+    # Deterministic validator outputs (the only values used for execution and evaluation)
+    llm_action = Column(String)            # action proposed by the agents before validation
+    llm_risk_status = Column(String)       # verdict reported by the LLM risk agent
+    reference_price = Column(String)       # latest close fetched directly by code
+    data_timestamp = Column(DateTime(timezone=True))
+    interval = Column(String)
+    quantity = Column(String)
+    notional = Column(String)
+    capital_at_risk = Column(String)
+    reward_risk = Column(String)
+    validator_version = Column(String)
+    validator_violations = Column(Text)
+    exit_price = Column(String)
+    exit_time = Column(DateTime(timezone=True))
 
 class SystemUser(Base):
     __tablename__ = 'system_users'
@@ -327,22 +342,22 @@ async def audit_trade_status(record, db_session):
             low = float(row['Low'])
             high = float(row['High'])
             
+            opn = float(row['Open'])
+            # Conservative rule: if one candle touches both levels, the stop is assumed hit first.
+            # Gaps through a level fill at the candle open, not at the level.
             if is_buy:
-                # Long position targets: hits Stop Loss first or Take Profit first
                 if low <= sl:
-                    status = "LOSS"
-                    break
+                    status, record.exit_price = "LOSS", str(min(sl, opn))
                 elif high >= tp:
-                    status = "PROFIT"
-                    break
+                    status, record.exit_price = "PROFIT", str(max(tp, opn))
             else:
-                # Short position targets: hits Stop Loss first or Take Profit first
                 if high >= sl:
-                    status = "LOSS"
-                    break
+                    status, record.exit_price = "LOSS", str(max(sl, opn))
                 elif low <= tp:
-                    status = "PROFIT"
-                    break
+                    status, record.exit_price = "PROFIT", str(min(tp, opn))
+            if status != "RUNNING":
+                record.exit_time = idx.to_pydatetime()
+                break
                     
         record.status = status
         db_session.add(record)
@@ -407,6 +422,17 @@ async def run_trading_desk(ticker_input: str, interval: str, period: str, strate
             
         data = json.loads(text)
         decision = FinalTradingDecision(**data)
+
+        # Deterministic enforcement: recompute everything from code-fetched prices.
+        ref_price, data_ts = latest_candle(ticker_input, period, interval)
+        verdict = enforce(data, ref_price, capital=10_000.0, data_timestamp=data_ts, interval=interval)
+        llm_action, llm_risk_status = decision.action, decision.risk_status
+        decision.action = verdict.final_action
+        decision.risk_status = "APPROVED" if verdict.approved else "REJECTED"
+        decision.budget_allocation = (
+            f"Allocate {verdict.allocation_fraction:.2%} (${verdict.notional:,.2f} USDT) "
+            f"risking ${verdict.capital_at_risk:,.2f} USDT"
+        ) if verdict.approved else "Allocate 0% ($0.00 USDT)"
         
         print("\n" + "="*70)
         print("                 FINAL QUANTITATIVE SYSTEM DECISION")
@@ -443,7 +469,18 @@ async def run_trading_desk(ticker_input: str, interval: str, period: str, strate
                     take_profit=str(decision.TAKE_PROFIT),
                     stop_loss=str(decision.STOP_LOSS),
                     justification=decision.justification,
-                    status=status_init
+                    status=status_init,
+                    llm_action=llm_action,
+                    llm_risk_status=llm_risk_status,
+                    reference_price=str(ref_price),
+                    data_timestamp=data_ts,
+                    interval=interval,
+                    quantity=str(verdict.quantity),
+                    notional=str(verdict.notional),
+                    capital_at_risk=str(verdict.capital_at_risk),
+                    reward_risk=str(verdict.reward_risk),
+                    validator_version=VALIDATOR_VERSION,
+                    validator_violations=json.dumps(verdict.violations),
                 )
                 db_session.add(new_record)
                 await db_session.commit()
@@ -547,6 +584,17 @@ async def startup_event():
                     await transaction.rollback()
                     pass
         
+            for col, typ in [("llm_action","VARCHAR"),("llm_risk_status","VARCHAR"),("reference_price","VARCHAR"),
+                             ("data_timestamp","TIMESTAMPTZ"),("interval","VARCHAR"),("quantity","VARCHAR"),
+                             ("notional","VARCHAR"),("capital_at_risk","VARCHAR"),("reward_risk","VARCHAR"),
+                             ("validator_version","VARCHAR"),("validator_violations","TEXT"),
+                             ("exit_price","VARCHAR"),("exit_time","TIMESTAMPTZ")]:
+                async with conn.begin() as transaction:
+                    try:
+                        await conn.execute(text(f"ALTER TABLE trading_history ADD COLUMN IF NOT EXISTS {col} {typ};"))
+                        await transaction.commit()
+                    except Exception:
+                        await transaction.rollback()
         # 2. Run metadata creation in a clean, separate transaction block
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
