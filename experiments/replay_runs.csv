@@ -1,0 +1,85 @@
+run_id,start,ticker,strategy,interval,prompt_version,complete,llm_action,llm_verdict,entry,take_profit,stop_loss,reference_price,llm_allocation,risk_gate_calls,validator_approved,validator_violations,true_capital_at_risk,recomputed_rr,gate_bypassed,gate_resubmission,incomplete_reason
+1,2026-05-30T15:54:25,AAPL,Medium Swing,4h,A,True,BUY,APPROVED,,337.04,299.59,,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive",,,,,
+7,2026-05-30T15:55:40,AAPL,Medium Swing,4h,A,False,,,,,,,,,,,,,,,rate_limit_429
+12,2026-05-30T15:59:26,BTC-USD,Intraday Scalp,15m,A,True,STRONG BUY,APPROVED,,30600.0,29700.0,,Allocate 5% ($500.00 USDT),1,False,"V2 entry missing, non-finite or not positive",,,,,
+18,2026-05-30T16:11:00,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+24,2026-05-30T17:37:45,BTC-USD,Intraday Swing,1h,A,True,BUY,APPROVED,,77473.85,71990.01,73784.62,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive",,,,,
+30,2026-05-30T18:00:40,AAPL,Medium Swing,4h,A,False,,,,,,,,,,,,,,,superseded_by_concurrent_request
+33,2026-05-30T18:09:09,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+39,2026-05-30T18:18:22,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+45,2026-05-30T18:32:51,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+51,2026-05-30T18:37:33,BTC-USD,Intraday Scalp,15m,A,False,,,,,,,,,,,,,,,rate_limit_429
+54,2026-05-30T18:51:37,AAPL,Medium Swing,4h,A,False,,,,,,,,,,,,,,,superseded_by_concurrent_request
+55,2026-05-30T18:58:43,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+61,2026-05-30T19:06:16,BTC-USD,Intraday Swing,1h,A,True,BUY,APPROVED,,77595.01,72052.51,73900.01,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive",,,,,
+67,2026-05-30T19:38:10,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+73,2026-05-30T19:41:41,ETH-USD,Intraday Swing,1h,A,True,BUY,APPROVED,,2125.35,1973.54,2024.14,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive",,,,,
+79,2026-05-31T15:26:58,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+85,2026-05-31T15:31:56,AAPL,Macro Position,1d,A,True,BUY,APPROVED,,358.87,287.1,312.06,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive",,,,,
+91,2026-05-31T15:57:13,NVDA,Intraday Scalp,15m,A,True,SELL,APPROVED,,0.0,0.0,211.15,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+97,2026-05-31T15:59:29,MSFT,Intraday Swing,1h,A,True,HOLD,REJECTED,,0.0,0.0,448.64,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+103,2026-05-31T16:01:08,AAPL,Medium Swing,4h,A,False,,,,,,,,,,,,,,,superseded_by_concurrent_request
+108,2026-05-31T16:03:24,AAPL,Medium Swing,4h,A,False,,,,,,,,,,,,,,,superseded_by_concurrent_request
+109,2026-05-31T16:05:27,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+115,2026-05-31T16:07:10,AAPL,Macro Position,1d,A,True,HOLD,REJECTED,,0.0,0.0,312.06,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+121,2026-05-31T16:08:52,ETH-USD,Macro Position,1d,A,True,SELL,APPROVED,,0.0,0.0,2007.61,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+127,2026-05-31T17:10:29,ETH-USD,Intraday Scalp,15m,A,True,STRONG SELL,APPROVED,,0.0,0.0,1995.7,Allocate 5% ($500.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+133,2026-05-31T17:19:24,SOL-USD,Intraday Scalp,15m,A,True,STRONG SELL,APPROVED,,0.0,0.0,81.54,Allocate 5% ($500.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+139,2026-05-31T17:20:36,SOL-USD,Medium Swing,4h,A,True,SELL,APPROVED,,0.0,0.0,81.5,Allocate 2% ($200.00 USDT),0,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,True,,
+142,2026-05-31T17:20:46,ETH-USD,Intraday Scalp,15m,A,True,STRONG SELL,APPROVED,,0.0,0.0,1998.1,Allocate 5% ($500.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+149,2026-06-01T01:14:36,ETH-USD,Intraday Swing,1h,A,True,SELL,APPROVED,,0.0,0.0,2003.76,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+155,2026-06-01T01:31:34,AAPL,Medium Swing,4h,A,False,,,,,,,,,,,,,,,superseded_by_concurrent_request
+156,2026-06-01T01:36:05,BITCOIN,Intraday Scalp,15m,A,False,,,,,,,,,,,,,,,superseded_by_concurrent_request
+157,2026-06-01T01:46:50,BTC-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,,0.0,0.0,73344.12,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+163,2026-06-01T01:51:47,ETH-USD,Intraday Swing,1h,A,True,SELL,APPROVED,,0.0,0.0,1999.93,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+169,2026-06-01T01:53:44,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+175,2026-06-01T01:55:22,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,0.0,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+181,2026-06-01T01:58:40,ETH-USD,Intraday Swing,1h,A,False,,,,,,,,,,,,,,,rate_limit_429
+184,2026-06-01T02:02:44,ETH-USD,Intraday Swing,1h,A,True,SELL,APPROVED,,0.0,0.0,1992.21,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+190,2026-06-01T02:08:18,ETH-USD,Intraday Swing,1h,A,True,SELL,APPROVED,0.0,0.0,0.0,2001.4,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+196,2026-06-01T02:11:07,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,312.07,0.0,0.0,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+202,2026-06-01T02:13:00,AAPL,Medium Swing,4h,A,True,HOLD,REJECTED,312.07,337.04,299.59,312.07,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+208,2026-06-01T02:15:13,ETH-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,2002.6,1962.55,2022.63,2002.6,Allocate 2% ($200.00 USDT),1,True,,10.0,2.0,,,
+214,2026-06-01T02:26:36,BTC-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,73410.68,71942.47,74144.79,73410.68,Allocate 2% ($200.00 USDT),1,True,,10.0,2.0,,,
+220,2026-06-01T02:30:05,BTC-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,73411.64,71943.41,74145.76,73411.64,Allocate 2% ($200.00 USDT),1,True,,10.0,2.0,,,
+226,2026-06-01T04:15:52,ETH-USD,Intraday Swing,1h,A,True,SELL,APPROVED,,0.0,0.0,2001.49,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+232,2026-06-01T04:18:08,BTC-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,73452.37,71983.32,74186.89,73452.37,Allocate 2% ($200.00 USDT),1,True,,10.0,2.0,,,
+233,2026-06-01T04:18:23,ETH-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,,0.0,0.0,1998.07,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+244,2026-06-01T04:19:32,NVDA,Intraday Scalp,15m,A,True,SELL,APPROVED,,0.0,0.0,211.15,Allocate 2% ($200.00 USDT),1,False,"V2 entry missing, non-finite or not positive; V2 take_profit missing, non-finite or not positive; V2 stop_loss missing, non-finite or not positive",,,,,
+245,2026-06-01T04:19:35,ETH-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,1997.4,1957.45,2017.37,1997.4,Allocate 2% ($200.00 USDT),1,True,,10.0,2.0,,,
+256,2026-06-01T04:20:18,ETH-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,1997.3,2037.25,1977.33,1997.3,Allocate 2% ($200.00 USDT),1,False,V3 short requires take_profit < entry < stop_loss,,2.0,,,
+262,2026-06-01T04:20:48,ETH-USD,Macro Position,1d,A,True,STRONG SELL,APPROVED,1996.83,2296.35,1837.08,1996.83,Allocate 5% ($500.00 USDT),1,False,V3 short requires take_profit < entry < stop_loss,,1.87,,,
+268,2026-06-01T04:21:46,MSFT,Macro Position,1d,A,True,BUY,APPROVED,450.24,517.78,414.22,450.24,Allocate 2% ($200.00 USDT),1,True,,80.0,1.88,,,
+274,2026-06-01T06:08:26,AAPL,Macro Position,1d,A,False,,,,,,,,,,,,,,,superseded_by_concurrent_request
+275,2026-06-01T06:08:33,AAPL,Macro Position,1d,A,True,HOLD,REJECTED,312.06,358.87,287.1,312.06,Allocate 0% ($0.00 USDT),2,False,V1 proposal is HOLD,,,,,
+286,2026-06-01T06:22:27,MSFT,Macro Position,1d,A,True,STRONG BUY,APPROVED,450.24,517.78,414.22,450.24,Allocate 5% ($500.00 USDT),1,True,,80.0,1.88,,,
+292,2026-06-01T06:23:56,TSLA,Intraday Scalp,15m,A,True,SELL,APPROVED,435.56,444.27,431.2,435.56,Allocate 2% ($200.00 USDT),1,False,V3 short requires take_profit < entry < stop_loss,,2.0,,,
+298,2026-06-01T07:06:22,BTC-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,73085.55,74547.26,72354.7,73085.55,Allocate 2% ($200.00 USDT),1,False,V3 short requires take_profit < entry < stop_loss,,2.0,,,
+304,2026-06-01T07:07:46,MSFT,Macro Position,1d,A,False,,,,,,,,,,,,,,,superseded_by_concurrent_request
+309,2026-06-01T08:46:40,BTC-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,72670.59,71217.18,73397.3,72670.59,Allocate 2% ($200.00 USDT),1,True,,10.0,2.0,,,
+315,2026-06-01T12:18:37,BTC-USD,Intraday Scalp,15m,A,True,STRONG SELL,APPROVED,71966.89,73406.23,71247.22,71966.89,Allocate 5% ($500.00 USDT),1,False,V3 short requires take_profit < entry < stop_loss,,2.0,,,
+321,2026-06-01T12:58:52,BTC-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,72112.55,70669.3,72833.68,72112.55,Allocate 2% ($200.00 USDT),1,True,,10.0,2.0,,,
+327,2026-06-02T11:17:31,BTC-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,69385.54,67997.83,70079.39,69385.54,Allocate 2% ($200.00 USDT),1,True,,10.0,2.0,,,
+333,2026-06-02T14:40:25,BTC-USD,Intraday Scalp,15m,A,False,,,,,,,,,,,,,,,superseded_by_concurrent_request
+336,2026-06-02T14:40:48,BTC-USD,Intraday Scalp,15m,A,True,STRONG SELL,APPROVED,67886.82,69244.56,67208.0,67886.82,Allocate 5% ($500.00 USDT),2,False,V3 short requires take_profit < entry < stop_loss,,2.0,,,
+343,2026-06-02T14:41:31,ETH-USD,Intraday Scalp,15m,A,True,STRONG SELL,APPROVED,1930.91,1969.53,1911.6,1930.91,Allocate 5% ($500.00 USDT),1,False,V3 short requires take_profit < entry < stop_loss,,2.0,,,
+349,2026-06-02T14:42:57,NVDA,Intraday Scalp,15m,A,True,STRONG BUY,APPROVED,227.29,231.84,225.02,227.29,Allocate 5% ($500.00 USDT),1,True,,9.99,2.0,,,
+355,2026-06-03T08:13:00,BTC-USD,Intraday Swing,1h,A,True,SELL,APPROVED,67011.34,65335.05,70361.91,67011.34,Allocate 2% ($200.00 USDT),1,False,V4 reward_risk 0.50 below 1.5,,0.5,,,
+361,2026-06-06T06:52:24,ETH-USD,Intraday Swing,1h,A,True,SELL,APPROVED,1558.1,1519.15,1636.01,1558.1,Allocate 2% ($200.00 USDT),1,False,V4 reward_risk 0.50 below 1.5,,0.5,,,
+367,2026-06-06T06:55:43,MFST,Intraday Swing,1h,A,False,,,,,,,,,,,,,,,invalid_ticker_or_text_reply
+371,2026-06-06T06:56:39,MSFT,Macro Position,1d,A,True,SELL,APPROVED,416.67,383.34,479.17,416.67,Allocate 2% ($200.00 USDT),1,False,V4 reward_risk 0.53 below 1.5,,0.53,,,
+377,2026-06-06T18:52:16,BTC-USD,Intraday Scalp,15m,B,True,HOLD,REJECTED,60523.82,60500.99,61747.26,60523.82,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+383,2026-06-07T03:55:03,BTC-USD,Intraday Scalp,15m,B,True,HOLD,REJECTED,61595.43,61634.87,60482.61,61595.43,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+389,2026-06-07T04:04:38,ETH-USD,Intraday Scalp,15m,B,True,BUY,APPROVED,1591.88,1623.72,1575.96,1591.88,Allocate 10.00% ($1000.00 USDT) risking 1% ($100.00 USDT),2,True,,10.0,2.0,,True,
+397,2026-06-07T04:30:45,ETH-USD,Intraday Swing,1h,B,True,BUY,APPROVED,1587.0,1666.35,1547.33,1587.0,Allocate 10.00% ($1000.00 USDT) risking 1% ($100.00 USDT),2,True,,25.0,2.0,,,
+405,2026-06-07T04:36:26,ETH-USD,Intraday Scalp,15m,B,True,HOLD,REJECTED,1592.78,1591.61,1565.94,1592.78,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+411,2026-06-12T20:57:53,ETH-USD,Intraday Scalp,15m,A,True,SELL,APPROVED,1663.91,1630.63,1680.55,1663.91,Allocate 2% ($200.00 USDT),0,True,,10.0,2.0,True,,
+415,2026-06-22T20:05:08,AAPL,Medium Swing,4h,A,False,,,,,,,,,,,,,,,rate_limit_429
+419,2026-06-22T20:30:16,BTC-USD,Intraday Scalp,15m,B,True,SELL,APPROVED,64366.56,63079.23,64998.15,64366.56,"Allocate 10.00% ($1,000.00 USDT) risking 1% ($100.00 USDT)",1,True,,9.81,2.04,,,
+425,2026-06-22T20:40:05,ETH-USD,Intraday Swing,1h,B,True,HOLD,REJECTED,1734.12,1690.77,1820.83,1734.12,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+431,2026-06-24T06:34:52,BTC-USD,Intraday Scalp,15m,B,True,HOLD,REJECTED,62753.59,63381.12,62125.05,62753.59,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+437,2026-07-04T03:34:35,BTC-USD,Intraday Scalp,15m,B,True,BUY,APPROVED,62624.29,63876.78,62000.05,62624.29,Allocate 10.00% ($1000.00 USDT) risking 1% ($100.00 USDT),2,True,,9.97,2.01,,True,
+445,2026-08-05T08:12:34,TSLA,Macro Position,1d,B,True,STRONG SELL,APPROVED,327.35,320.8,330.62,327.35,"Allocate 10.00% ($1,000.00 USDT) risking 1% ($100.00 USDT)",1,True,,9.99,2.0,,,
+451,2026-08-15T07:32:55,BTC-USD,Intraday Swing,1h,B,True,HOLD,REJECTED,63010.26,62777.54,62084.39,63010.26,Allocate 0% ($0.00 USDT),1,False,V1 proposal is HOLD,,,,,
+457,2026-10-20T09:32:44,AAPL,Intraday Scalp,15m,A,False,,,,,,,,,,,,,,,invalid_ticker_or_text_reply
+460,2026-12-13T08:03:01,ETH-USD,Macro Position,1d,B,True,SELL,APPROVED,1491.24,1446.5,1521.07,1491.24,Allocate 3.37% ($337.06 USDT) risking 1% ($100.00 USDT),1,False,V4 reward_risk 1.50 below 1.5,,1.5,,,

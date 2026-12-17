@@ -1,0 +1,48 @@
+{
+ "seed": 20261217,
+ "n_per_category": 1000,
+ "results": {
+  "valid (control)": {
+   "n": 1000,
+   "schema_only_blocked": 0,
+   "validator_blocked": 0
+  },
+  "non-finite or non-positive price": {
+   "n": 1000,
+   "schema_only_blocked": 0,
+   "validator_blocked": 1000
+  },
+  "exit levels on wrong side": {
+   "n": 1000,
+   "schema_only_blocked": 0,
+   "validator_blocked": 1000
+  },
+  "reward-to-risk below 1.5": {
+   "n": 1000,
+   "schema_only_blocked": 0,
+   "validator_blocked": 1000
+  },
+  "entry not at market price": {
+   "n": 1000,
+   "schema_only_blocked": 0,
+   "validator_blocked": 1000
+  },
+  "stale market data": {
+   "n": 1000,
+   "schema_only_blocked": 0,
+   "validator_blocked": 1000
+  },
+  "malformed or failed agent output": {
+   "n": 1000,
+   "schema_only_blocked": 750,
+   "validator_blocked": 1000
+  },
+  "unknown action command": {
+   "n": 1000,
+   "schema_only_blocked": 1000,
+   "validator_blocked": 1000
+  }
+ },
+ "approved_total": 1000,
+ "sizing_invariant_breaks": 0
+}

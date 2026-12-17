@@ -16,7 +16,11 @@ def fetch_market_data(ticker: str, period: str, interval: str) -> str:
     clean_ticker = ticker.upper().strip()
     try:
         stock = yf.Ticker(clean_ticker)
-        df = stock.history(period=period, interval=interval)
+        # yfinance has no native 4h interval: fetch 1h bars and resample them to 4h.
+        df = stock.history(period=period, interval="1h" if interval == "4h" else interval)
+        if interval == "4h" and not df.empty:
+            df = df.resample("4h", label="left", closed="left").agg(
+                {"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}).dropna()
         if df.empty:
             return f"Error: No data found for ticker '{clean_ticker}' with period='{period}' and interval='{interval}'."
         
@@ -125,3 +129,20 @@ def fetch_market_data(ticker: str, period: str, interval: str) -> str:
         return "\n".join(summary)
     except Exception as e:
         return f"Data extraction failed: {str(e)}"
+
+def latest_candle(ticker: str, period: str, interval: str):
+    """Deterministic reference price for the validator: latest close and its timestamp,
+    fetched by code rather than reported by an agent. 4h bars are resampled from 1h."""
+    clean = ticker.upper().strip()
+    try:
+        fetch_interval = "1h" if interval == "4h" else interval
+        df = yf.Ticker(clean).history(period=period, interval=fetch_interval)
+        if df.empty:
+            return None, None
+        if interval == "4h":
+            df = df.resample("4h", label="left", closed="left").agg(
+                {"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}).dropna()
+        ts = df.index[-1].to_pydatetime()
+        return float(df["Close"].iloc[-1]), ts
+    except Exception:
+        return None, None

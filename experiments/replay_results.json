@@ -1,0 +1,102 @@
+{
+ "log_rows": 465,
+ "first_message": "2026-05-30 15:54:25.913938",
+ "last_message": "2026-12-13 08:03:11.790732",
+ "requests": 84,
+ "completed": 69,
+ "counts": {
+  "version_A": 57,
+  "LLM_approved|validator_rejected": 31,
+  "incomplete:rate_limit_429": 4,
+  "LLM_rejected|validator_rejected": 21,
+  "rejection_reason:orchestrator_proposed_HOLD": 16,
+  "incomplete:superseded_by_concurrent_request": 9,
+  "gate_bypassed": 2,
+  "LLM_approved|validator_approved": 17,
+  "rejection_reason:other": 1,
+  "incomplete:invalid_ticker_or_text_reply": 2,
+  "version_B": 12,
+  "rejection_reason:reward_risk_gate": 4,
+  "gate_resubmission_until_approved": 2
+ },
+ "violations_in_LLM_approved_but_validator_rejected": {
+  "V2": 48,
+  "V3": 7,
+  "V4": 4
+ },
+ "llm_approved": 48,
+ "llm_approved_rejected_by_validator": 31,
+ "rr_absolute_error_llm": {
+  "n": 14,
+  "max": 0.020167616493458995,
+  "mean": 0.0033846948973045546
+ },
+ "risk_claims": {
+  "n": 7,
+  "overstated": 7,
+  "pairs": [
+   [
+    100.0,
+    10.0
+   ],
+   [
+    100.0,
+    10.0
+   ],
+   [
+    100.0,
+    25.0
+   ],
+   [
+    100.0,
+    9.81
+   ],
+   [
+    100.0,
+    9.97
+   ],
+   [
+    100.0,
+    9.99
+   ],
+   [
+    100.0,
+    20.0
+   ]
+  ]
+ },
+ "duration_seconds": {
+  "median": 38.202477,
+  "p90": 59.17745,
+  "max": 147.05038
+ },
+ "llm_calls_per_run": {
+  "median": 3,
+  "max": 6
+ },
+ "tickers": {
+  "AAPL": 25,
+  "BTC-USD": 22,
+  "ETH-USD": 23,
+  "NVDA": 3,
+  "MSFT": 5,
+  "SOL-USD": 2,
+  "BITCOIN": 1,
+  "TSLA": 2,
+  "MFST": 1
+ },
+ "versions_dates": {
+  "A": [
+   "2026-05-30T15:54:25",
+   "2026-06-12T20:57:53"
+  ],
+  "B": [
+   "2026-06-06T18:52:16",
+   "2026-12-13T08:03:01"
+  ]
+ },
+ "version_A_llm_approved": 42,
+ "version_A_rejected_by_validator": 30,
+ "version_B_llm_approved": 6,
+ "version_B_rejected_by_validator": 1
+}
