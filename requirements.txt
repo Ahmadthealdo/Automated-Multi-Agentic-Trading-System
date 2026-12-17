@@ -152,7 +152,8 @@ protobuf==6.33.6
     #   googleapis-common-protos
     #   opentelemetry-proto
     #   yfinance
-psycopg==3.3.4
+psycopg[binary]==3.3.4
+psycopg-binary==3.3.4
     # via automated-multi-agentic-trading-system (pyproject.toml)
 pycparser==3.0
     # via cffi

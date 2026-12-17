@@ -60,9 +60,9 @@ client = AsyncOpenAI(
     max_retries=5  # Automatically retries rate limits (429) with exponential backoff
 )
 
-# Use models/gemini-2.5-flash for fast and cost-effective reasoning
+# Model is overridable via GEMINI_MODEL; gemini-2.5-flash was retired for new API keys.
 gemini_model = OpenAIChatCompletionsModel(
-    model="models/gemini-2.5-flash",
+    model=os.getenv("GEMINI_MODEL", "models/gemini-3.5-flash"),
     openai_client=client
 )
 

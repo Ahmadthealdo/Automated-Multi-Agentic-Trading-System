@@ -10,7 +10,7 @@ dependencies = [
     "openai-agents[sqlalchemy]>=0.17.4",
     "openinference-instrumentation-openai-agents>=1.5.1",
     "passlib[bcrypt]>=1.7.4",
-    "psycopg>=3.3.4",
+    "psycopg[binary]>=3.3.4",
     "pydantic[email]>=2.13.4",
     "python-dotenv>=1.2.2",
     "uvicorn>=0.48.0",
@@ -21,3 +21,7 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
